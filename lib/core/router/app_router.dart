@@ -56,6 +56,12 @@ class AppRouter {
           settings: settings,
         );
       
+      case '/track-mood':
+        return MaterialPageRoute(
+          builder: (_) => const TrackMoodScreen(),
+          settings: settings,
+        );
+      
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(

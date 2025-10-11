@@ -342,7 +342,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   width: 120,
                   child: ElevatedButton(
                     onPressed: () {
-                      // Handle track action
+                      Navigator.pushNamed(context, '/track-mood');
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF2ECC71),

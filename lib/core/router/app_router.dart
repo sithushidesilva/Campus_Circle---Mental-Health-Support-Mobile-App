@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../feature/auth/screens/screens.dart';
+import '../../feature/home/screens/screens.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -40,6 +41,12 @@ class AppRouter {
         final email = settings.arguments as String;
         return MaterialPageRoute(
           builder: (_) => VerificationCodeScreen(email: email),
+          settings: settings,
+        );
+      
+      case '/dashboard':
+        return MaterialPageRoute(
+          builder: (_) => const DashboardScreen(),
           settings: settings,
         );
       

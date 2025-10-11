@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
       title: 'Campus Circle',
       theme: AppTheme.lightTheme,
       onGenerateRoute: AppRouter.generateRoute,
-      initialRoute: '/welcome',
+      initialRoute: '/dashboard',
       debugShowCheckedModeBanner: false,
     );
   }

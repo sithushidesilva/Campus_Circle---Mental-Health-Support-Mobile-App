@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../profile/screens/edit_profile_screen.dart';
+import '../../chat/screens/chat_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -164,6 +165,14 @@ class SettingsScreen extends StatelessWidget {
         _buildMenuTile('Privacy settings', Icons.lock_outline),
         _buildMenuTile('Payment methods', Icons.payment_outlined),
         _buildMenuTile('Notification', Icons.notifications_outlined),
+        Builder(
+          builder: (context) => _buildMenuTile('Chat', Icons.chat_outlined, onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ChatScreen()),
+            );
+          }),
+        ),
         _buildMenuTile('Terms of service', Icons.description_outlined),
       ],
     );
@@ -188,7 +197,7 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildMenuTile(String title, IconData icon) {
+  Widget _buildMenuTile(String title, IconData icon, {VoidCallback? onTap}) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
@@ -210,7 +219,7 @@ class SettingsScreen extends StatelessWidget {
           color: Colors.grey[400],
           size: 24,
         ),
-        onTap: () {},
+        onTap: onTap ?? () {},
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
         ),

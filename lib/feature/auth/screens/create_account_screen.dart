@@ -188,7 +188,14 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: _agreeToTerms ? () {
-                    Navigator.pushNamed(context, '/email-verification');
+                    // Handle account creation logic here
+                    // In a real app, this would create the user account
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Account created successfully!'),
+                        backgroundColor: Color(0xFF2ECC71),
+                      ),
+                    );
                   } : null,
                   child: const Text('Create Account'),
                 ),

@@ -154,6 +154,8 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: _agreeToTerms ? () {
+                    // Just navigate to verification code screen for now
+                    // In a real app, this would send the verification email
                     Navigator.pushNamed(
                       context, 
                       '/verification-code',

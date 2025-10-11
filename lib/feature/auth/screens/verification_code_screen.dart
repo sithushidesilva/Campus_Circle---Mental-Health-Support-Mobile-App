@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../widgets/email_verification_success_dialog.dart';
 
 class VerificationCodeScreen extends StatefulWidget {
   final String email;
@@ -64,8 +65,8 @@ class _VerificationCodeScreenState extends State<VerificationCodeScreen> {
     if (_isCodeComplete) {
       // Handle verification logic here
       print('Verification code: $_verificationCode');
-      // Navigate to create account screen
-      Navigator.pushNamed(context, '/create-account');
+      // Show success dialog
+      EmailVerificationSuccessDialog.show(context, widget.email);
     }
   }
 

@@ -197,9 +197,9 @@ class _SignInScreenState extends State<SignInScreen> {
                         color: Color(0xFF7F8C8D),
                       ),
                     ),
-                    TextButton(
+                      TextButton(
                       onPressed: () {
-                        Navigator.pushNamed(context, '/signup');
+                        Navigator.pushNamed(context, '/email-verification');
                       },
                       style: TextButton.styleFrom(
                         padding: EdgeInsets.zero,

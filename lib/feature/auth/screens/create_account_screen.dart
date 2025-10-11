@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class SignUpScreen extends StatefulWidget {
-  const SignUpScreen({super.key});
+class CreateAccountScreen extends StatefulWidget {
+  const CreateAccountScreen({super.key});
 
   @override
-  State<SignUpScreen> createState() => _SignUpScreenState();
+  State<CreateAccountScreen> createState() => _CreateAccountScreenState();
 }
 
-class _SignUpScreenState extends State<SignUpScreen> {
+class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final _nicknameController = TextEditingController();
   final _universityController = TextEditingController();
   final _emailController = TextEditingController();
@@ -188,7 +188,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: _agreeToTerms ? () {
-                    Navigator.pushNamed(context, '/email-verification');
+                    // Handle account creation logic here
+                    // In a real app, this would create the user account
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Account created successfully!'),
+                        backgroundColor: Color(0xFF2ECC71),
+                      ),
+                    );
                   } : null,
                   child: const Text('Create Account'),
                 ),

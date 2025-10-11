@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../feature/auth/screens/screens.dart';
+import '../../feature/home/screens/screens.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -18,8 +19,9 @@ class AppRouter {
         );
       
       case '/signup':
+      case '/create-account':
         return MaterialPageRoute(
-          builder: (_) => const SignUpScreen(),
+          builder: (_) => const CreateAccountScreen(),
           settings: settings,
         );
       
@@ -32,6 +34,37 @@ class AppRouter {
       case '/reset-password':
         return MaterialPageRoute(
           builder: (_) => const ResetPasswordScreen(),
+          settings: settings,
+        );
+      
+      case '/verification-code':
+        final email = settings.arguments as String;
+        return MaterialPageRoute(
+          builder: (_) => VerificationCodeScreen(email: email),
+          settings: settings,
+        );
+      
+      case '/dashboard':
+        return MaterialPageRoute(
+          builder: (_) => const DashboardScreen(),
+          settings: settings,
+        );
+      
+      case '/chat':
+        return MaterialPageRoute(
+          builder: (_) => const ChatScreen(),
+          settings: settings,
+        );
+      
+      case '/track-mood':
+        return MaterialPageRoute(
+          builder: (_) => const TrackMoodScreen(),
+          settings: settings,
+        );
+      
+      case '/emergency-support':
+        return MaterialPageRoute(
+          builder: (_) => const EmergencySupportScreen(),
           settings: settings,
         );
       

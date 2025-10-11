@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'all_exercises_screen.dart';
-import 'exercise_detail_screen.dart';
 
 class SelfCareScreen extends StatefulWidget {
   const SelfCareScreen({super.key});

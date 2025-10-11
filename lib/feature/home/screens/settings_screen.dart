@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import '../../profile/screens/edit_profile_screen.dart';
 import '../../chat/screens/chat_screen.dart';
 import '../../notifications/screens/notification_screen.dart';
-import '../../security/screens/change_password_screen.dart';
+import '../../security/screens/security_screen.dart';
+import '../../appointments/screens/appointments_list_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -168,11 +169,19 @@ class SettingsScreen extends StatelessWidget {
           builder: (context) => _buildMenuTile('Privacy settings', Icons.lock_outline, onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const ChangePasswordScreen()),
+              MaterialPageRoute(builder: (context) => const SecurityScreen()),
             );
           }),
         ),
         _buildMenuTile('Payment methods', Icons.payment_outlined),
+        Builder(
+          builder: (context) => _buildMenuTile('Appointments', Icons.calendar_today_outlined, onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const AppointmentsListScreen()),
+            );
+          }),
+        ),
         Builder(
           builder: (context) => _buildMenuTile('Notification', Icons.notifications_outlined, onTap: () {
             Navigator.push(

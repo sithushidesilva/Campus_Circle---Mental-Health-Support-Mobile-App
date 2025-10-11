@@ -1,8 +1,10 @@
+import 'package:campus_circle/feature/home/screens/settings_screen.dart';
+
 import 'package:flutter/material.dart';
 import 'home_screen.dart';
 import 'community_screen.dart';
 import 'self_care_screen.dart';
-import 'settings_screen.dart';
+
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../profile/screens/edit_profile_screen.dart';
 import '../../chat/screens/chat_screen.dart';
 import '../../notifications/screens/notification_screen.dart';
+import '../../security/screens/change_password_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -163,7 +164,14 @@ class SettingsScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         _buildMenuTile('Personal information', Icons.person_outline),
-        _buildMenuTile('Privacy settings', Icons.lock_outline),
+        Builder(
+          builder: (context) => _buildMenuTile('Privacy settings', Icons.lock_outline, onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ChangePasswordScreen()),
+            );
+          }),
+        ),
         _buildMenuTile('Payment methods', Icons.payment_outlined),
         Builder(
           builder: (context) => _buildMenuTile('Notification', Icons.notifications_outlined, onTap: () {

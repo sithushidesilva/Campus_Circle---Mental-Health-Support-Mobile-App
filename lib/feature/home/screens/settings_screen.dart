@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../profile/screens/edit_profile_screen.dart';
 import '../../chat/screens/chat_screen.dart';
+import '../../notifications/screens/notification_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -164,7 +165,14 @@ class SettingsScreen extends StatelessWidget {
         _buildMenuTile('Personal information', Icons.person_outline),
         _buildMenuTile('Privacy settings', Icons.lock_outline),
         _buildMenuTile('Payment methods', Icons.payment_outlined),
-        _buildMenuTile('Notification', Icons.notifications_outlined),
+        Builder(
+          builder: (context) => _buildMenuTile('Notification', Icons.notifications_outlined, onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const NotificationScreen()),
+            );
+          }),
+        ),
         Builder(
           builder: (context) => _buildMenuTile('Chat', Icons.chat_outlined, onTap: () {
             Navigator.push(

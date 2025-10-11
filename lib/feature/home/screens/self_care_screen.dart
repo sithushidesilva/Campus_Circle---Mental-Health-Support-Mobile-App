@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'all_exercises_screen.dart';
 
 class SelfCareScreen extends StatefulWidget {
   const SelfCareScreen({super.key});
@@ -163,7 +164,14 @@ class _SelfCareScreenState extends State<SelfCareScreen> {
         Align(
           alignment: Alignment.centerRight,
           child: TextButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AllExercisesScreen(),
+                ),
+              );
+            },
             child: const Text(
               'Find more',
               style: TextStyle(

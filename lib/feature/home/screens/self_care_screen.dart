@@ -1,12 +1,27 @@
 import 'package:flutter/material.dart';
 
-class SelfCareScreen extends StatelessWidget {
+class SelfCareScreen extends StatefulWidget {
   const SelfCareScreen({super.key});
+
+  @override
+  State<SelfCareScreen> createState() => _SelfCareScreenState();
+}
+
+class _SelfCareScreenState extends State<SelfCareScreen> {
+  final List<String> _selectedFilters = [];
+
+  final List<Map<String, dynamic>> _filterOptions = [
+    {'label': 'Under 5 min', 'value': 'under_5_min'},
+    {'label': 'Sleep', 'value': 'sleep'},
+    {'label': 'Study stress', 'value': 'study_stress'},
+    {'label': 'Social anxiety', 'value': 'social_anxiety'},
+    {'label': 'Mood boost', 'value': 'mood_boost'},
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16.0),
@@ -15,13 +30,13 @@ class SelfCareScreen extends StatelessWidget {
             children: [
               _buildHeader(),
               const SizedBox(height: 24),
-              _buildMoodTracker(),
+              _buildDescription(),
               const SizedBox(height: 24),
-              _buildQuickActions(),
+              _buildFilters(),
               const SizedBox(height: 24),
-              _buildRecommendedActivities(),
+              _buildRecommendedExercises(),
               const SizedBox(height: 24),
-              _buildProgressSection(),
+              _buildRecommendedArticles(),
             ],
           ),
         ),
@@ -31,322 +46,168 @@ class SelfCareScreen extends StatelessWidget {
 
   Widget _buildHeader() {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
+        IconButton(
+          onPressed: () => Navigator.pop(context),
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          padding: EdgeInsets.zero,
+        ),
+        const SizedBox(width: 8),
         const Text(
-          'Self Care',
+          'Self Care Library',
           style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF2C3E50),
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: const Color(0xFF9B59B6).withOpacity(0.1),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: const Icon(
-            Icons.self_improvement,
-            color: Color(0xFF9B59B6),
-            size: 24,
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+            color: Colors.black,
           ),
         ),
       ],
     );
   }
 
-  Widget _buildMoodTracker() {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF9B59B6), Color(0xFF8E44AD)],
-        ),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Today\'s Mood Check',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: const Text(
-                  '7 Day Streak!',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'How are you feeling right now?',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.white,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildMoodOption('😊', 'Great'),
-              _buildMoodOption('😌', 'Good'),
-              _buildMoodOption('😐', 'Okay'),
-              _buildMoodOption('😔', 'Low'),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMoodOption(String emoji, String label) {
-    return Column(
+  Widget _buildDescription() {
+    return const Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          width: 50,
-          height: 50,
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.2),
-            borderRadius: BorderRadius.circular(25),
-          ),
-          child: Center(
-            child: Text(
-              emoji,
-              style: const TextStyle(fontSize: 24),
-            ),
+        Text(
+          'Recommended for University students.',
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: Colors.black,
           ),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         Text(
-          label,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Colors.white,
+          'Quick, evidence- informed exercises tailored for busy schedules.',
+          style: TextStyle(
+            fontSize: 14,
+            color: Colors.grey,
+            height: 1.4,
           ),
         ),
       ],
     );
   }
 
-  Widget _buildQuickActions() {
+  Widget _buildFilters() {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: _filterOptions.map((filter) {
+        final isSelected = _selectedFilters.contains(filter['value']);
+        return GestureDetector(
+          onTap: () {
+            setState(() {
+              if (isSelected) {
+                _selectedFilters.remove(filter['value']);
+              } else {
+                _selectedFilters.add(filter['value']);
+              }
+            });
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            decoration: BoxDecoration(
+              color: isSelected ? Colors.blue[100] : Colors.grey[100],
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: isSelected ? Colors.blue : Colors.grey[300]!,
+              ),
+            ),
+            child: Text(
+              filter['label'],
+              style: TextStyle(
+                color: isSelected ? Colors.blue : Colors.grey[700],
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildRecommendedExercises() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          'Quick Actions',
+          'Recommended Exercises for you',
           style: TextStyle(
-            fontSize: 20,
+            fontSize: 16,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF2C3E50),
+            color: Colors.black,
           ),
         ),
         const SizedBox(height: 16),
-        Row(
-          children: [
-            Expanded(
-              child: _buildActionCard(
-                'Breathing Exercise',
-                '5 min',
-                Icons.air,
-                const Color(0xFF27AE60),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _buildActionCard(
-                'Meditation',
-                '10 min',
-                Icons.self_improvement,
-                const Color(0xFF3498DB),
-              ),
-            ),
-          ],
+        _buildExerciseCard(
+          icon: Icons.air,
+          title: 'Box Breathing (4-4-4-4)',
+          description: 'Regulate stress before class or exams. Inhale 4s, hold 4s, exhale 4s, hold 4s. X 4 rounds.',
+          duration: '3-4 min',
+          color: Colors.blue[50]!,
+          iconColor: Colors.blue,
         ),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: _buildActionCard(
-                'Gratitude Journal',
-                '3 min',
-                Icons.edit_note,
-                const Color(0xFFE67E22),
+        _buildExerciseCard(
+          icon: Icons.psychology_outlined,
+          title: 'Brain Dump → Prioritize',
+          description: 'List everything on your mind, then mark top 3. Reduces overwhelm and creates focus.',
+          duration: '5 min',
+          color: Colors.green[50]!,
+          iconColor: Colors.green,
+        ),
+        const SizedBox(height: 16),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(
+            onPressed: () {},
+            child: const Text(
+              'Find more',
+              style: TextStyle(
+                color: Colors.green,
+                fontWeight: FontWeight.w600,
               ),
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _buildActionCard(
-                'Quick Walk',
-                '15 min',
-                Icons.directions_walk,
-                const Color(0xFF9B59B6),
-              ),
-            ),
-          ],
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildActionCard(String title, String duration, IconData icon, Color color) {
+  Widget _buildExerciseCard({
+    required IconData icon,
+    required String title,
+    required String description,
+    required String duration,
+    required Color color,
+    required Color? iconColor,
+  }) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: color,
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
-            spreadRadius: 0,
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        border: Border.all(color: Colors.grey[200]!),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
           Container(
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(10),
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(
               icon,
-              color: color,
+              color: iconColor,
               size: 20,
             ),
           ),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF2C3E50),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            duration,
-            style: const TextStyle(
-              fontSize: 12,
-              color: Color(0xFF7F8C8D),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildRecommendedActivities() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const Text(
-              'Recommended for You',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: Color(0xFF2C3E50),
-              ),
-            ),
-            TextButton(
-              onPressed: () {},
-              child: const Text(
-                'View All',
-                style: TextStyle(
-                  color: Color(0xFF9B59B6),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        _buildActivityCard(
-          'Progressive Muscle Relaxation',
-          'Reduce tension and stress',
-          '12 min',
-          0.8,
-        ),
-        const SizedBox(height: 12),
-        _buildActivityCard(
-          'Mindful Body Scan',
-          'Connect with your body',
-          '15 min',
-          0.6,
-        ),
-        const SizedBox(height: 12),
-        _buildActivityCard(
-          'Sleep Stories',
-          'Peaceful bedtime routine',
-          '20 min',
-          0.9,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildActivityCard(String title, String description, String duration, double rating) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
-            spreadRadius: 0,
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 60,
-            height: 60,
-            decoration: BoxDecoration(
-              color: const Color(0xFF9B59B6).withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Icon(
-              Icons.play_circle_filled,
-              color: Color(0xFF9B59B6),
-              size: 30,
-            ),
-          ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -354,52 +215,36 @@ class SelfCareScreen extends StatelessWidget {
                 Text(
                   title,
                   style: const TextStyle(
-                    fontSize: 16,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF2C3E50),
+                    color: Colors.black,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   description,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: Color(0xFF7F8C8D),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey[700],
+                    height: 1.3,
                   ),
                 ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.access_time,
-                      size: 16,
-                      color: Colors.grey[600],
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      duration,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey[600],
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    Icon(
-                      Icons.star,
-                      size: 16,
-                      color: Colors.amber[600],
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      rating.toString(),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey[600],
-                      ),
-                    ),
-                  ],
-                ),
               ],
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.green,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              duration,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 10,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
         ],
@@ -407,107 +252,93 @@ class SelfCareScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildProgressSection() {
+  Widget _buildRecommendedArticles() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          'Your Progress',
+          'Recommended Articles for you',
           style: TextStyle(
-            fontSize: 20,
+            fontSize: 16,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF2C3E50),
+            color: Colors.black,
           ),
         ),
         const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey.withOpacity(0.1),
-                spreadRadius: 0,
-                blurRadius: 8,
-                offset: const Offset(0, 2),
+        Row(
+          children: [
+            Expanded(
+              child: _buildArticleCard(
+                imagePath: 'assets/images/stress_management.jpg',
+                title: 'Stress Management: How to Reduce and Relieve Stress',
+                fallbackColor: Colors.blue[100]!,
               ),
-            ],
-          ),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _buildProgressItem('Minutes', '127', 'This Week'),
-                  _buildProgressItem('Sessions', '12', 'This Month'),
-                  _buildProgressItem('Streak', '7', 'Days'),
-                ],
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _buildArticleCard(
+                imagePath: 'assets/images/meditation.jpg',
+                title: 'Meditation For Stress Relief',
+                fallbackColor: Colors.green[100]!,
               ),
-              const SizedBox(height: 20),
-              Container(
-                width: double.infinity,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: Colors.grey[200],
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: FractionallySizedBox(
-                  alignment: Alignment.centerLeft,
-                  widthFactor: 0.7,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF9B59B6), Color(0xFF8E44AD)],
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                '70% towards your weekly goal',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Color(0xFF7F8C8D),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ],
     );
   }
 
-  Widget _buildProgressItem(String label, String value, String period) {
-    return Column(
-      children: [
-        Text(
-          value,
-          style: const TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF9B59B6),
+  Widget _buildArticleCard({
+    required String imagePath,
+    required String title,
+    required Color fallbackColor,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.1),
+            spreadRadius: 0,
+            blurRadius: 8,
+            offset: const Offset(0, 2),
           ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF2C3E50),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            height: 120,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: fallbackColor,
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+            ),
+            child: const Icon(
+              Icons.article_outlined,
+              size: 40,
+              color: Colors.white,
+            ),
           ),
-        ),
-        Text(
-          period,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Color(0xFF7F8C8D),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Text(
+              title,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: Colors.black,
+                height: 1.3,
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
+
 }

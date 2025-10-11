@@ -62,6 +62,12 @@ class AppRouter {
           settings: settings,
         );
       
+      case '/emergency-support':
+        return MaterialPageRoute(
+          builder: (_) => const EmergencySupportScreen(),
+          settings: settings,
+        );
+      
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(

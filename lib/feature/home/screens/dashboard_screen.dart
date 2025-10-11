@@ -430,7 +430,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   width: 140,
                   child: ElevatedButton(
                     onPressed: () {
-                      // Handle emergency support action
+                      Navigator.pushNamed(context, '/emergency-support');
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF2ECC71),

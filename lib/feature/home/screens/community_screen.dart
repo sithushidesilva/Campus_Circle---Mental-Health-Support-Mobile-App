@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'create_post_screen.dart';
 
 class CommunityScreen extends StatefulWidget {
   const CommunityScreen({super.key});
@@ -31,7 +32,7 @@ class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProv
         child: Column(
           children: [
             _buildHeader(),
-  
+            _buildTabBar(),
             Expanded(
               child: TabBarView(
                 controller: _tabController,
@@ -83,11 +84,11 @@ class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProv
           ),
           Row(
             children: [
-              _buildUserAvatar('https://via.placeholder.com/32', Colors.green),
+              _buildUserAvatar(Colors.green),
               const SizedBox(width: 8),
-              _buildUserAvatar('https://via.placeholder.com/32', Colors.blue),
+              _buildUserAvatar(Colors.blue),
               const SizedBox(width: 8),
-              _buildUserAvatar('https://via.placeholder.com/32', Colors.orange),
+              _buildUserAvatar(Colors.orange),
             ],
           ),
         ],
@@ -95,7 +96,7 @@ class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProv
     );
   }
 
-  Widget _buildUserAvatar(String imageUrl, Color color) {
+  Widget _buildUserAvatar(Color color) {
     return Container(
       width: 32,
       height: 32,
@@ -186,7 +187,14 @@ class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProv
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const CreatePostScreen(),
+                        ),
+                      );
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
                       foregroundColor: Colors.white,
@@ -376,12 +384,8 @@ class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProv
               height: 120,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Colors.grey[200],
+                color: Colors.grey[300],
                 borderRadius: BorderRadius.circular(8),
-                image: const DecorationImage(
-                  image: NetworkImage('https://via.placeholder.com/300x120'),
-                  fit: BoxFit.cover,
-                ),
               ),
               child: const Center(
                 child: Icon(

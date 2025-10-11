@@ -50,6 +50,12 @@ class AppRouter {
           settings: settings,
         );
       
+      case '/chat':
+        return MaterialPageRoute(
+          builder: (_) => const ChatScreen(),
+          settings: settings,
+        );
+      
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(

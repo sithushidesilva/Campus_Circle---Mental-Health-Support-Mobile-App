@@ -236,7 +236,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   width: 120,
                   child: ElevatedButton(
                     onPressed: () {
-                      // Handle talk action
+                      Navigator.pushNamed(context, '/chat');
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF2ECC71),

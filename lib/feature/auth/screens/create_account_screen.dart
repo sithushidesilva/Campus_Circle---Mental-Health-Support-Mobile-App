@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class SignUpScreen extends StatefulWidget {
-  const SignUpScreen({super.key});
+class CreateAccountScreen extends StatefulWidget {
+  const CreateAccountScreen({super.key});
 
   @override
-  State<SignUpScreen> createState() => _SignUpScreenState();
+  State<CreateAccountScreen> createState() => _CreateAccountScreenState();
 }
 
-class _SignUpScreenState extends State<SignUpScreen> {
+class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final _nicknameController = TextEditingController();
   final _universityController = TextEditingController();
   final _emailController = TextEditingController();

@@ -39,7 +39,6 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Title
               const Text(
                 'Email Verification',
                 style: TextStyle(
@@ -61,7 +60,6 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
               
               const SizedBox(height: 40),
               
-              // Campus Circle Logo
               Center(
                 child: Container(
                   width: 120,
@@ -72,7 +70,7 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
                   ),
                   child: const Center(
                     child: Text(
-                      '[Campus Circle Logo]\nGreen circular logo\nwith medical cross',
+                      '[Campus Circle Logo]',
                       style: TextStyle(
                         fontSize: 12,
                         color: Colors.grey,
@@ -85,7 +83,6 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
               
               const SizedBox(height: 40),
               
-              // Full Name field
               TextFormField(
                 controller: _fullNameController,
                 decoration: const InputDecoration(
@@ -96,7 +93,6 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
               
               const SizedBox(height: 16),
               
-              // Email field
               TextFormField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
@@ -108,7 +104,6 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
               
               const SizedBox(height: 16),
               
-              // Password field
               TextFormField(
                 controller: _passwordController,
                 obscureText: _obscurePassword,
@@ -130,7 +125,6 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
               
               const SizedBox(height: 24),
               
-              // Terms and conditions checkbox
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -156,31 +150,14 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
               
               const SizedBox(height: 32),
               
-              // Verify button
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: _agreeToTerms ? () {
-                    // Handle email verification
-                    showDialog(
-                      context: context,
-                      builder: (context) => AlertDialog(
-                        title: const Text('Verification Sent'),
-                        content: const Text('Please check your email for verification instructions.'),
-                        actions: [
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pop(context);
-                              Navigator.pushNamedAndRemoveUntil(
-                                context,
-                                '/signin',
-                                (route) => false,
-                              );
-                            },
-                            child: const Text('OK'),
-                          ),
-                        ],
-                      ),
+                    Navigator.pushNamed(
+                      context, 
+                      '/verification-code',
+                      arguments: _emailController.text,
                     );
                   } : null,
                   child: const Text('Verify'),

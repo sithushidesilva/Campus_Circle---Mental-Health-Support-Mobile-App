@@ -18,8 +18,9 @@ class AppRouter {
         );
       
       case '/signup':
+      case '/create-account':
         return MaterialPageRoute(
-          builder: (_) => const SignUpScreen(),
+          builder: (_) => const CreateAccountScreen(),
           settings: settings,
         );
       
@@ -32,6 +33,13 @@ class AppRouter {
       case '/reset-password':
         return MaterialPageRoute(
           builder: (_) => const ResetPasswordScreen(),
+          settings: settings,
+        );
+      
+      case '/verification-code':
+        final email = settings.arguments as String;
+        return MaterialPageRoute(
+          builder: (_) => VerificationCodeScreen(email: email),
           settings: settings,
         );
       

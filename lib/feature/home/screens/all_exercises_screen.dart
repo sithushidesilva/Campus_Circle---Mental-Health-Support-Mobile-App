@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'exercise_detail_screen.dart';
 
 class AllExercisesScreen extends StatelessWidget {
   const AllExercisesScreen({super.key});
@@ -21,7 +22,7 @@ class AllExercisesScreen extends StatelessWidget {
               const SizedBox(height: 24),
               _buildSectionTitle(),
               const SizedBox(height: 16),
-              _buildAllExercises(),
+              _buildAllExercises(context),
             ],
           ),
         ),
@@ -123,7 +124,7 @@ class AllExercisesScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildAllExercises() {
+  Widget _buildAllExercises(BuildContext context) {
     final exercises = [
       {
         'icon': Icons.air,
@@ -196,6 +197,7 @@ class AllExercisesScreen extends StatelessWidget {
           .map((exercise) => Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: _buildExerciseCard(
+                  context,
                   icon: exercise['icon'] as IconData,
                   title: exercise['title'] as String,
                   description: exercise['description'] as String,
@@ -208,7 +210,8 @@ class AllExercisesScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildExerciseCard({
+  Widget _buildExerciseCard(
+    BuildContext context, {
     required IconData icon,
     required String title,
     required String description,
@@ -216,74 +219,89 @@ class AllExercisesScreen extends StatelessWidget {
     Color? backgroundColor,
     Color? borderColor,
   }) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: backgroundColor ?? Colors.green[50],
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: borderColor ?? Colors.green[200]!,
-          width: 1,
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ExerciseDetailScreen(
+              title: title,
+              description: description,
+              duration: duration,
+              icon: icon,
+            ),
+          ),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: backgroundColor ?? Colors.green[50],
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: borderColor ?? Colors.green[200]!,
+            width: 1,
+          ),
         ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(
-              icon,
-              color: Colors.grey[700],
-              size: 24,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  description,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey[700],
-                    height: 1.3,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: Colors.green,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Text(
-              duration,
-              style: const TextStyle(
-                fontSize: 12,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
                 color: Colors.white,
-                fontWeight: FontWeight.w500,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Icon(
+                icon,
+                color: Colors.grey[700],
+                size: 24,
               ),
             ),
-          ),
-        ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    description,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Colors.grey[700],
+                      height: 1.3,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: Colors.green,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                duration,
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: Colors.white,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

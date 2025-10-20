@@ -8,9 +8,9 @@ class EmailVerificationScreen extends StatefulWidget {
 }
 
 class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
-  final _fullNameController = TextEditingController();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
+  final _fullNameController = TextEditingController(text: 'John Doe');
+  final _emailController = TextEditingController(text: 'john.doe@university.edu');
+  final _passwordController = TextEditingController(text: 'Password123');
   bool _agreeToTerms = false;
   bool _obscurePassword = true;
 
@@ -61,23 +61,11 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
               const SizedBox(height: 40),
               
               Center(
-                child: Container(
-                  width: 120,
-                  height: 120,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[100],
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: const Center(
-                    child: Text(
-                      '[Campus Circle Logo]',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
+                child: Image.asset(
+                  'assets/images/campus-circle-logo.png',
+                  width: 240,
+                  height: 200,
+                  fit: BoxFit.contain,
                 ),
               ),
               

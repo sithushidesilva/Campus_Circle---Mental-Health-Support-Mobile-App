@@ -7,16 +7,7 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF2ECC71),
-              Color(0xFF27AE60),
-            ],
-          ),
-        ),
+        color: Colors.white,
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(24.0),
@@ -30,7 +21,7 @@ class WelcomeScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: Colors.black,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -41,7 +32,7 @@ class WelcomeScreen extends StatelessWidget {
                   'Real help. Real people. No stigma\nAnonymous. Free. For students only.',
                   style: TextStyle(
                     fontSize: 16,
-                    color: Colors.white,
+                    color: Colors.black,
                     height: 1.4,
                   ),
                   textAlign: TextAlign.center,
@@ -50,23 +41,12 @@ class WelcomeScreen extends StatelessWidget {
                 const Spacer(flex: 3),
                 
                 // Illustration placeholder
-                Container(
-                  height: 300,
+                Image.asset(
+                  'assets/images/welcome-img.png',
+                  height: 500,
                   width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: const Center(
-                    child: Text(
-                      '[Illustration Placeholder]\nPerson with green shirt holding cup\nwith plants around',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
+                  fit: BoxFit.cover,
+                  alignment: Alignment.bottomCenter,
                 ),
                 
                 const Spacer(flex: 2),

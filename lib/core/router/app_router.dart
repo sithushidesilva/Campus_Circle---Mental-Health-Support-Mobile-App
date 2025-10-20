@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 import '../../feature/auth/screens/screens.dart';
 import '../../feature/home/screens/screens.dart';
+import '../../feature/splash/splash_screen.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case '/':
+        return MaterialPageRoute(
+          builder: (_) => const SplashScreen(),
+          settings: settings,
+        );
+        
       case '/welcome':
         return MaterialPageRoute(
           builder: (_) => const WelcomeScreen(),

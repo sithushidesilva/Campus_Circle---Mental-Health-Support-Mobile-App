@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../services/api_service.dart';
+import '../../../services/auth_service.dart';
 
 class CreateAccountScreen extends StatefulWidget {
   const CreateAccountScreen({super.key});
@@ -8,15 +11,18 @@ class CreateAccountScreen extends StatefulWidget {
 }
 
 class _CreateAccountScreenState extends State<CreateAccountScreen> {
-  final _nicknameController = TextEditingController();
-  final _universityController = TextEditingController();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-  final _confirmPasswordController = TextEditingController();
-  final _genderController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+  final _nicknameController = TextEditingController(text: 'TestUser');
+  final _universityController = TextEditingController(text: 'Example University');
+  final _emailController = TextEditingController(text: 'student@example.edu');
+  final _passwordController = TextEditingController(text: 'Password123');
+  final _confirmPasswordController = TextEditingController(text: 'Password123');
+  final _genderController = TextEditingController(text: 'Prefer not to say');
   bool _agreeToTerms = false;
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
+  bool _isLoading = false;
+  final _apiService = ApiService();
 
   @override
   void dispose() {
@@ -27,6 +33,68 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     _confirmPasswordController.dispose();
     _genderController.dispose();
     super.dispose();
+  }
+
+  Future<void> _handleRegistration() async {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    if (!_agreeToTerms) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please agree to the terms and conditions')),
+      );
+      return;
+    }
+
+    if (_passwordController.text != _confirmPasswordController.text) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Passwords do not match')),
+      );
+      return;
+    }
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      final response = await _apiService.registerUser(
+        name: _nicknameController.text,
+        email: _emailController.text,
+        password: _passwordController.text,
+      );
+      
+      if (mounted) {
+        if (response['success'] == true && response['data'] != null) {
+          final authService = Provider.of<AuthService>(context, listen: false);
+          await authService.saveAuthData(
+            token: response['data']['token'],
+            user: response['data']['user'],
+          );
+          
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Registration successful!')),
+          );
+          
+          Navigator.of(context).pushReplacementNamed('/dashboard');
+        } else {
+          throw Exception(response['message'] ?? 'Registration failed');
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.toString())),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
   }
 
   @override
@@ -41,9 +109,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24.0),
+            child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Title
@@ -75,6 +145,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   hintText: 'Enter a nickname',
                   prefixIcon: Icon(Icons.person_outline),
                 ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please enter your nickname';
+                  }
+                  return null;
+                },
               ),
               
               const SizedBox(height: 16),
@@ -98,6 +174,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   hintText: 'Enter your university email',
                   prefixIcon: Icon(Icons.email_outlined),
                 ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please enter your email';
+                  }
+                  if (!value.contains('@')) {
+                    return 'Please enter a valid email address';
+                  }
+                  return null;
+                },
               ),
               
               const SizedBox(height: 16),
@@ -120,6 +205,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     },
                   ),
                 ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please enter your password';
+                  }
+                  if (value.length < 6) {
+                    return 'Password must be at least 6 characters';
+                  }
+                  return null;
+                },
               ),
               
               const SizedBox(height: 16),
@@ -142,6 +236,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     },
                   ),
                 ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please confirm your password';
+                  }
+                  if (value != _passwordController.text) {
+                    return 'Passwords do not match';
+                  }
+                  return null;
+                },
               ),
               
               const SizedBox(height: 16),
@@ -187,17 +290,17 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: _agreeToTerms ? () {
-                    // Handle account creation logic here
-                    // In a real app, this would create the user account
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Account created successfully!'),
-                        backgroundColor: Color(0xFF2ECC71),
-                      ),
-                    );
-                  } : null,
-                  child: const Text('Create Account'),
+                  onPressed: _isLoading ? null : (_agreeToTerms ? _handleRegistration : null),
+                  child: _isLoading
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                          ),
+                        )
+                      : const Text('Create Account'),
                 ),
               ),
               
@@ -245,6 +348,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

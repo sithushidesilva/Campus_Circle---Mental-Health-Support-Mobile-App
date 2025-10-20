@@ -277,7 +277,7 @@ class _SelfCareScreenState extends State<SelfCareScreen> {
           children: [
             Expanded(
               child: _buildArticleCard(
-                imagePath: 'assets/images/stress_management.jpg',
+                imagePath: 'assets/images/home-article-1.png',
                 title: 'Stress Management: How to Reduce and Relieve Stress',
                 fallbackColor: Colors.blue[100]!,
               ),
@@ -285,7 +285,7 @@ class _SelfCareScreenState extends State<SelfCareScreen> {
             const SizedBox(width: 12),
             Expanded(
               child: _buildArticleCard(
-                imagePath: 'assets/images/meditation.jpg',
+                imagePath: 'assets/images/home-article-2.png',
                 title: 'Meditation For Stress Relief',
                 fallbackColor: Colors.green[100]!,
               ),
@@ -324,10 +324,9 @@ class _SelfCareScreenState extends State<SelfCareScreen> {
               color: fallbackColor,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
             ),
-            child: const Icon(
-              Icons.article_outlined,
-              size: 40,
-              color: Colors.white,
+            child: Image.asset(
+              imagePath,
+              fit: BoxFit.cover,
             ),
           ),
           Padding(

@@ -258,21 +258,16 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           Container(
-            width: 80,
-            height: 80,
+            width: 120,
+            height: 100,
             decoration: BoxDecoration(
-              color: Colors.grey[100],
+              color: Colors.transparent,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Center(
-              child: Text(
-                '[Illustration]\nTwo people\ntalking',
-                style: TextStyle(
-                  fontSize: 10,
-                  color: Colors.grey,
-                ),
-                textAlign: TextAlign.center,
-              ),
+            child: Image.asset(
+              'assets/images/talk-peer-listner.png',
+              fit: BoxFit.cover,
+             
             ),
           ),
         ],
@@ -298,21 +293,16 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Row(
         children: [
           Container(
-            width: 60,
-            height: 60,
+            width: 120,
+            height: 100,
             decoration: BoxDecoration(
-              color: Colors.grey[100],
+              color: Colors.transparent,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Center(
-              child: Text(
-                '[Chart\nIcon]',
-                style: TextStyle(
-                  fontSize: 10,
-                  color: Colors.grey,
-                ),
-                textAlign: TextAlign.center,
-              ),
+            child: Image.asset(
+              'assets/images/track-my-mood.png',
+              fit: BoxFit.cover,
+              
             ),
           ),
           const SizedBox(width: 16),
@@ -386,21 +376,15 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Row(
         children: [
           Container(
-            width: 60,
-            height: 60,
+            width: 120,
+            height: 100,
             decoration: BoxDecoration(
-              color: Colors.grey[100],
+              color: Colors.transparent,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Center(
-              child: Text(
-                '[Emergency\nIcon]',
-                style: TextStyle(
-                  fontSize: 10,
-                  color: Colors.grey,
-                ),
-                textAlign: TextAlign.center,
-              ),
+            child: Image.asset(
+              'assets/images/emergency-support.png',
+              fit: BoxFit.cover,
             ),
           ),
           const SizedBox(width: 16),
@@ -493,12 +477,12 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               _buildArticleCard(
                 'Stress Management: How to Reduce and Relieve Stress',
-                '[Man with headphones relaxing]',
+                'assets/images/home-article-1.png',
               ),
               const SizedBox(width: 16),
               _buildArticleCard(
                 'Meditation for Students',
-                '[Coffee cup with plant]',
+                'assets/images/home-article-2.png',
               ),
             ],
           ),
@@ -507,7 +491,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildArticleCard(String title, String imagePlaceholder) {
+  Widget _buildArticleCard(String title, String imagePath) {
     return Container(
       width: 200,
       decoration: BoxDecoration(
@@ -533,13 +517,9 @@ class _HomeScreenState extends State<HomeScreen> {
               borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
             ),
             child: Center(
-              child: Text(
-                imagePlaceholder,
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey,
-                ),
-                textAlign: TextAlign.center,
+              child: Image.asset(
+                imagePath,
+                fit: BoxFit.cover,
               ),
             ),
           ),

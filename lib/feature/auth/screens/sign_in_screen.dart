@@ -53,23 +53,11 @@ class _SignInScreenState extends State<SignInScreen> {
               
               // Campus Circle Logo
               Center(
-                child: Container(
-                  width: 120,
-                  height: 120,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[100],
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: const Center(
-                    child: Text(
-                      '[Campus Circle Logo]\nGreen circular logo\nwith medical cross',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
+                child: Image.asset(
+                  'assets/images/campus-circle-logo.png',
+                  width: 240,
+                  height: 200,
+                  fit: BoxFit.contain,
                 ),
               ),
               

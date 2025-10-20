@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../services/api_service.dart';
 import '../../../services/auth_service.dart';
+import '../../../core/enums/gender.dart';
 
 class CreateAccountScreen extends StatefulWidget {
   const CreateAccountScreen({super.key});
@@ -17,7 +18,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final _emailController = TextEditingController(text: '');
   final _passwordController = TextEditingController(text: '');
   final _confirmPasswordController = TextEditingController(text: '');
-  final _genderController = TextEditingController(text: '');
+  Gender? _selectedGender = Gender.preferNotToSay;
   bool _agreeToTerms = false;
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
@@ -31,7 +32,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     _emailController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
-    _genderController.dispose();
     super.dispose();
   }
 
@@ -66,9 +66,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         university: _universityController.text.isNotEmpty 
             ? _universityController.text 
             : null,
-        gender: _genderController.text.isNotEmpty 
-            ? _genderController.text 
-            : null,
+        gender: _selectedGender?.value,
       );
       
       if (mounted) {
@@ -264,13 +262,24 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               
               const SizedBox(height: 16),
               
-              // Gender field
-              TextFormField(
-                controller: _genderController,
+              // Gender dropdown
+              DropdownButtonFormField<Gender>(
+                value: _selectedGender,
                 decoration: const InputDecoration(
                   hintText: 'Gender',
                   prefixIcon: Icon(Icons.person_outline),
                 ),
+                items: Gender.values.map((Gender gender) {
+                  return DropdownMenuItem<Gender>(
+                    value: gender,
+                    child: Text(gender.value),
+                  );
+                }).toList(),
+                onChanged: (Gender? newValue) {
+                  setState(() {
+                    _selectedGender = newValue;
+                  });
+                },
               ),
               
               const SizedBox(height: 24),

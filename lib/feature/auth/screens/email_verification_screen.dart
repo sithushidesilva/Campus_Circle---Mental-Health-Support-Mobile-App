@@ -8,17 +8,12 @@ class EmailVerificationScreen extends StatefulWidget {
 }
 
 class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
-  final _fullNameController = TextEditingController(text: 'John Doe');
-  final _emailController = TextEditingController(text: 'john.doe@university.edu');
-  final _passwordController = TextEditingController(text: 'Password123');
+  final _emailController = TextEditingController(text: '');
   bool _agreeToTerms = false;
-  bool _obscurePassword = true;
 
   @override
   void dispose() {
-    _fullNameController.dispose();
     _emailController.dispose();
-    _passwordController.dispose();
     super.dispose();
   }
 
@@ -72,42 +67,11 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
               const SizedBox(height: 40),
               
               TextFormField(
-                controller: _fullNameController,
-                decoration: const InputDecoration(
-                  hintText: 'Full Name',
-                  prefixIcon: Icon(Icons.person_outline),
-                ),
-              ),
-              
-              const SizedBox(height: 16),
-              
-              TextFormField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
                 decoration: const InputDecoration(
                   hintText: 'Enter your university email',
                   prefixIcon: Icon(Icons.email_outlined),
-                ),
-              ),
-              
-              const SizedBox(height: 16),
-              
-              TextFormField(
-                controller: _passwordController,
-                obscureText: _obscurePassword,
-                decoration: InputDecoration(
-                  hintText: 'Password',
-                  prefixIcon: const Icon(Icons.lock_outline),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                    ),
-                    onPressed: () {
-                      setState(() {
-                        _obscurePassword = !_obscurePassword;
-                      });
-                    },
-                  ),
                 ),
               ),
               

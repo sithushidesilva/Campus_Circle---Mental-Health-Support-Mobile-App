@@ -9,12 +9,14 @@ class WelcomeScreen extends StatelessWidget {
       body: Container(
         color: Colors.white,
         child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: Column(
-              children: [
-                const Spacer(flex: 2),
-                
+          bottom: false,
+          child: Column(
+            children: [
+              const Spacer(flex: 2),
+            Padding(
+              padding: const EdgeInsets.all(10),
+              child: Column(children: [
+                       
                 // Welcome text
                 const Text(
                   'Welcome to Campus Circle',
@@ -38,21 +40,28 @@ class WelcomeScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 
+              
+              ],),
+            ),
                 const Spacer(flex: 3),
-                
-                // Illustration placeholder
-                Image.asset(
-                  'assets/images/welcome-img.png',
-                  height: 500,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  alignment: Alignment.bottomCenter,
-                ),
-                
-                const Spacer(flex: 2),
-                
-                // Get Started button
-                SizedBox(
+              Stack(
+                alignment: AlignmentGeometry.bottomCenter,
+                children: [
+           // Illustration placeholder
+              Image.asset(
+                'assets/images/welcome-img.png',
+                height: 500,
+                width: double.infinity,
+                fit: BoxFit.fill,
+                alignment: Alignment.bottomCenter,
+              ),
+              
+              const Spacer(flex: 2),
+              
+              // Get Started button
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10,vertical: 40),
+                child: SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
@@ -77,10 +86,13 @@ class WelcomeScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                
-                const SizedBox(height: 24),
-              ],
-            ),
+              ),
+                ],
+              ),
+             
+              
+             
+            ],
           ),
         ),
       ),

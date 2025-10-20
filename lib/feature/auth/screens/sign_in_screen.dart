@@ -32,12 +32,13 @@ class _SignInScreenState extends State<SignInScreen> {
         ),
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 20),
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 20),
               
               // Title
               const Text(
@@ -171,7 +172,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 ),
               ),
               
-              const Spacer(),
+              const SizedBox(height: 24),
               
               // Create account link
               Center(
@@ -212,6 +213,7 @@ class _SignInScreenState extends State<SignInScreen> {
             ],
           ),
         ),
+      ),
       ),
     );
   }

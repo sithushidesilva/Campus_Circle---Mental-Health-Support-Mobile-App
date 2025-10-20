@@ -11,12 +11,12 @@ class ApiService {
   // Base URL configuration
   static String get baseUrl {
     if (kIsWeb) {
-      return 'http://localhost:5000';
+      return 'http://localhost:3000';
     }
     if (Platform.isAndroid) {
-      return 'http://10.0.2.2:5000';  // Android emulator localhost
+      return 'http://10.0.2.2:3000';  // Android emulator localhost
     }
-    return 'http://localhost:5000';    // iOS simulator or desktop
+    return 'http://localhost:3000';    // iOS simulator or desktop
   }
   
   // HTTP client for reuse

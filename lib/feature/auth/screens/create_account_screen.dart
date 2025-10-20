@@ -12,12 +12,12 @@ class CreateAccountScreen extends StatefulWidget {
 
 class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _nicknameController = TextEditingController(text: 'TestUser');
-  final _universityController = TextEditingController(text: 'Example University');
-  final _emailController = TextEditingController(text: 'student@example.edu');
-  final _passwordController = TextEditingController(text: 'Password123');
-  final _confirmPasswordController = TextEditingController(text: 'Password123');
-  final _genderController = TextEditingController(text: 'Prefer not to say');
+  final _nicknameController = TextEditingController(text: '');
+  final _universityController = TextEditingController(text: '');
+  final _emailController = TextEditingController(text: '');
+  final _passwordController = TextEditingController(text: '');
+  final _confirmPasswordController = TextEditingController(text: '');
+  final _genderController = TextEditingController(text: '');
   bool _agreeToTerms = false;
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;

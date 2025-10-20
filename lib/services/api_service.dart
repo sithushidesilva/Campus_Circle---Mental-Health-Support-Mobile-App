@@ -78,12 +78,16 @@ class ApiService {
     required String name,
     required String email,
     required String password,
+    String? university,
+    String? gender,
   }) async {
     const endpoint = '/api/v1/auth/register'; // Updated endpoint path
     final requestBody = {
       'name': name,
       'email': email,
       'password': password,
+      if (university != null && university.isNotEmpty) 'university': university,
+      if (gender != null && gender.isNotEmpty) 'gender': gender,
     };
 
     try {

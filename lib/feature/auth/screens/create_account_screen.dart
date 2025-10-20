@@ -63,6 +63,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         name: _nicknameController.text,
         email: _emailController.text,
         password: _passwordController.text,
+        university: _universityController.text.isNotEmpty 
+            ? _universityController.text 
+            : null,
+        gender: _genderController.text.isNotEmpty 
+            ? _genderController.text 
+            : null,
       );
       
       if (mounted) {
@@ -86,7 +92,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           ),
         );
         
-        // Navigate to dashboard
+        // Navigate to dashboard - JWT tokens are saved above
         await Future.delayed(const Duration(milliseconds: 500));
         if (!mounted) return;
         Navigator.of(context).pushReplacementNamed('/dashboard');

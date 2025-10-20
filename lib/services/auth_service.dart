@@ -47,6 +47,13 @@ class AuthService extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Update user data
+  Future<void> updateUser(Map<String, dynamic> user) async {
+    await _storage.write(key: 'user_data', value: jsonEncode(user));
+    _user = user;
+    notifyListeners();
+  }
+
   // Clear authentication data on logout
   Future<void> logout() async {
     await _storage.delete(key: 'auth_token');

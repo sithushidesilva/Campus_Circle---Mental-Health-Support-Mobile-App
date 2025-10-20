@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../services/api_service.dart';
+import '../../../services/auth_service.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -11,16 +14,123 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final TextEditingController _displayNameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _bioController = TextEditingController();
+  final TextEditingController _universityController = TextEditingController();
   
   int selectedAvatarIndex = 5; // Default to blonde girl avatar (current)
   bool anonymityEnabled = false;
+  bool _isLoading = false;
+  bool _isSaving = false;
+  String _selectedGender = 'Prefer not to say';
 
   @override
   void initState() {
     super.initState();
-    _displayNameController.text = 'Jemi567843@';
-    _emailController.text = 'alex.kim@university.edu';
-    _bioController.text = 'Here to learn, grow and support others';
+    _loadUserProfile();
+  }
+
+  Future<void> _loadUserProfile() async {
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      final authService = Provider.of<AuthService>(context, listen: false);
+      final token = authService.token;
+
+      if (token == null) {
+        setState(() {
+          _isLoading = false;
+        });
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Not authenticated'),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+        return;
+      }
+
+      final apiService = ApiService();
+      final userData = await apiService.getProfile(token);
+
+      setState(() {
+        _displayNameController.text = userData['name'] ?? '';
+        _emailController.text = userData['email'] ?? '';
+        _bioController.text = userData['bio'] ?? '';
+        _universityController.text = userData['university'] ?? '';
+        _selectedGender = userData['gender'] ?? 'Prefer not to say';
+        _isLoading = false;
+      });
+    } catch (e) {
+      setState(() {
+        _isLoading = false;
+      });
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Failed to load profile: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _saveProfile() async {
+    setState(() {
+      _isSaving = true;
+    });
+
+    try {
+      final authService = Provider.of<AuthService>(context, listen: false);
+      final token = authService.token;
+
+      if (token == null) {
+        throw Exception('Not authenticated');
+      }
+
+      final apiService = ApiService();
+      final response = await apiService.updateProfile(
+        token: token,
+        name: _displayNameController.text.trim(),
+        email: _emailController.text.trim(),
+        bio: _bioController.text.trim(),
+        university: _universityController.text.trim(),
+        gender: _selectedGender,
+      );
+
+      if (mounted) {
+        // Update AuthService with new user data
+        authService.updateUser(response['user']);
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Profile updated successfully!'),
+            backgroundColor: Colors.green,
+          ),
+        );
+        
+        // Go back to settings screen
+        Navigator.pop(context);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Failed to update profile: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSaving = false;
+        });
+      }
+    }
   }
 
   @override
@@ -28,23 +138,25 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildHeader(context),
-              const SizedBox(height: 24),
-              _buildProfileSection(),
-              const SizedBox(height: 32),
-              _buildPrivacySection(),
-              const SizedBox(height: 32),
-              _buildCommunitySection(),
-              const SizedBox(height: 32),
-              _buildActionButtons(),
-            ],
-          ),
-        ),
+        child: _isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : SingleChildScrollView(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildHeader(context),
+                    const SizedBox(height: 24),
+                    _buildProfileSection(),
+                    const SizedBox(height: 32),
+                    _buildPrivacySection(),
+                    const SizedBox(height: 32),
+                    _buildCommunitySection(),
+                    const SizedBox(height: 32),
+                    _buildActionButtons(),
+                  ],
+                ),
+              ),
       ),
     );
   }
@@ -110,18 +222,22 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  const Text(
-                    'Jemi567843@',
-                    style: TextStyle(
+                  Text(
+                    _displayNameController.text.isEmpty 
+                        ? 'Loading...' 
+                        : _displayNameController.text,
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                       color: Colors.black,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Student',
-                    style: TextStyle(
+                  Text(
+                    _universityController.text.isEmpty 
+                        ? 'Student' 
+                        : _universityController.text,
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Colors.grey,
                     ),
@@ -140,7 +256,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     const SizedBox(height: 16),
                     _buildFormField('University Email', _emailController),
                     const SizedBox(height: 16),
+                    _buildFormField('University', _universityController),
+                    const SizedBox(height: 16),
                     _buildFormField('Bio', _bioController, maxLines: 3),
+                    const SizedBox(height: 16),
+                    _buildGenderSelection(),
                     const SizedBox(height: 24),
                     
                     // Avatar Selection
@@ -160,9 +280,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
-                        onPressed: () {
-                          // Save changes logic
-                        },
+                        onPressed: _isSaving ? null : _saveProfile,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF4CAF50),
                           foregroundColor: Colors.white,
@@ -172,13 +290,22 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           ),
                           elevation: 0,
                         ),
-                        child: const Text(
-                          'Save Changes',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                        child: _isSaving
+                            ? const SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                  color: Colors.white,
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Text(
+                                'Save Changes',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                       ),
                     ),
                   ],
@@ -219,6 +346,53 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           style: const TextStyle(
             fontSize: 14,
             color: Colors.black87,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildGenderSelection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Gender',
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+            color: Colors.black87,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          decoration: BoxDecoration(
+            color: Colors.grey[100],
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<String>(
+              value: _selectedGender,
+              isExpanded: true,
+              items: const [
+                DropdownMenuItem(value: 'Male', child: Text('Male')),
+                DropdownMenuItem(value: 'Female', child: Text('Female')),
+                DropdownMenuItem(value: 'Other', child: Text('Other')),
+                DropdownMenuItem(value: 'Prefer not to say', child: Text('Prefer not to say')),
+              ],
+              onChanged: (value) {
+                if (value != null) {
+                  setState(() {
+                    _selectedGender = value;
+                  });
+                }
+              },
+              style: const TextStyle(
+                fontSize: 14,
+                color: Colors.black87,
+              ),
+            ),
           ),
         ),
       ],
@@ -483,6 +657,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     _displayNameController.dispose();
     _emailController.dispose();
     _bioController.dispose();
+    _universityController.dispose();
     super.dispose();
   }
 }

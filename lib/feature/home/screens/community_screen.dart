@@ -67,10 +67,7 @@ class _CommunityScreenState extends State<CommunityScreen>
       padding: const EdgeInsets.all(16.0),
       child: Row(
         children: [
-          IconButton(
-            onPressed: () => Navigator.pop(context),
-            icon: const Icon(Icons.arrow_back, color: Colors.black),
-          ),
+         
           const Expanded(
             child: Text(
               'Community',

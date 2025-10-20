@@ -301,4 +301,152 @@ class ApiService {
       throw Exception(errorMessage);
     }
   }
+
+  Future<Map<String, dynamic>> getProfile(String token) async {
+    const endpoint = '/api/v1/auth/profile';
+
+    try {
+      _logApiCall(
+        endpoint,
+        method: 'GET',
+      );
+
+      final uri = Uri.parse('$baseUrl$endpoint');
+      developer.log('Making get profile request to: $uri', name: 'ApiService');
+      
+      final response = await _client.get(
+        uri,
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      developer.log(
+        'Profile response received: Status=${response.statusCode}, Body=${response.body}',
+        name: 'ApiService'
+      );
+
+      Map<String, dynamic> data;
+      try {
+        data = jsonDecode(response.body) as Map<String, dynamic>;
+      } catch (e) {
+        throw Exception('Invalid JSON response from server');
+      }
+      
+      _logApiCall(
+        endpoint,
+        method: 'GET',
+        responseData: data,
+        statusCode: response.statusCode,
+      );
+      
+      if (response.statusCode == 200) {
+        return data;
+      } else {
+        final errorMessage = data['message'] ?? 'Failed to get profile';
+        throw Exception(errorMessage);
+      }
+    } catch (e, stackTrace) {
+      final errorMessage = 'Failed to get profile: $e';
+      _logApiCall(
+        endpoint,
+        method: 'GET',
+        error: errorMessage,
+      );
+      
+      developer.log(
+        'Get Profile Error',
+        name: 'ApiService',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      
+      throw Exception(errorMessage);
+    }
+  }
+
+  Future<Map<String, dynamic>> updateProfile({
+    required String token,
+    String? name,
+    String? email,
+    String? bio,
+    String? university,
+    String? gender,
+  }) async {
+    const endpoint = '/api/v1/auth/profile';
+    final requestBody = <String, dynamic>{};
+    
+    if (name != null) requestBody['name'] = name;
+    if (email != null) requestBody['email'] = email;
+    if (bio != null) requestBody['bio'] = bio;
+    if (university != null) requestBody['university'] = university;
+    if (gender != null) requestBody['gender'] = gender;
+
+    try {
+      _logApiCall(
+        endpoint,
+        method: 'PUT',
+        requestBody: requestBody,
+      );
+
+      final uri = Uri.parse('$baseUrl$endpoint');
+      developer.log('Making update profile request to: $uri', name: 'ApiService');
+      
+      final response = await _client.put(
+        uri,
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: jsonEncode(requestBody),
+      );
+
+      developer.log(
+        'Update profile response received: Status=${response.statusCode}, Body=${response.body}',
+        name: 'ApiService'
+      );
+
+      Map<String, dynamic> data;
+      try {
+        data = jsonDecode(response.body) as Map<String, dynamic>;
+      } catch (e) {
+        throw Exception('Invalid JSON response from server');
+      }
+      
+      _logApiCall(
+        endpoint,
+        method: 'PUT',
+        requestBody: requestBody,
+        responseData: data,
+        statusCode: response.statusCode,
+      );
+      
+      if (response.statusCode == 200) {
+        return data;
+      } else {
+        final errorMessage = data['message'] ?? 'Failed to update profile';
+        throw Exception(errorMessage);
+      }
+    } catch (e, stackTrace) {
+      final errorMessage = 'Failed to update profile: $e';
+      _logApiCall(
+        endpoint,
+        method: 'PUT',
+        requestBody: requestBody,
+        error: errorMessage,
+      );
+      
+      developer.log(
+        'Update Profile Error',
+        name: 'ApiService',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      
+      throw Exception(errorMessage);
+    }
+  }
 }

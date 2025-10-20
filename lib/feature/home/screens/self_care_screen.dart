@@ -48,11 +48,7 @@ class _SelfCareScreenState extends State<SelfCareScreen> {
   Widget _buildHeader() {
     return Row(
       children: [
-        IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          padding: EdgeInsets.zero,
-        ),
+      
         const SizedBox(width: 8),
         const Text(
           'Self Care Library',

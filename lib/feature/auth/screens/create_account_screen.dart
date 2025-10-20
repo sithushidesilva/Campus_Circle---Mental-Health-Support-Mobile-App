@@ -66,21 +66,30 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       );
       
       if (mounted) {
-        if (response['success'] == true && response['data'] != null) {
-          final authService = Provider.of<AuthService>(context, listen: false);
-          await authService.saveAuthData(
-            token: response['data']['token'],
-            user: response['data']['user'],
-          );
-          
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Registration successful!')),
-          );
-          
-          Navigator.of(context).pushReplacementNamed('/dashboard');
-        } else {
-          throw Exception(response['message'] ?? 'Registration failed');
-        }
+        // The response structure from backend is different
+        // Backend returns: { message, user, accessToken, refreshToken }
+        final authService = Provider.of<AuthService>(context, listen: false);
+        await authService.saveAuthData(
+          token: response['accessToken'],
+          user: response['user'],
+          refreshToken: response['refreshToken'],
+        );
+        
+        print('✅ Registration successful!');
+        print('User: ${response['user']}');
+        
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Welcome to Campus Circle, ${response['user']['name']}!'),
+            backgroundColor: Colors.green,
+            duration: const Duration(seconds: 2),
+          ),
+        );
+        
+        // Navigate to dashboard
+        await Future.delayed(const Duration(milliseconds: 500));
+        if (!mounted) return;
+        Navigator.of(context).pushReplacementNamed('/dashboard');
       }
     } catch (e) {
       if (mounted) {

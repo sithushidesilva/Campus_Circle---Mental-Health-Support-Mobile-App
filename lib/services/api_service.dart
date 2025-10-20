@@ -188,4 +188,117 @@ class ApiService {
       throw Exception(errorMessage);
     }
   }
+
+  Future<Map<String, dynamic>> loginUser({
+    required String email,
+    required String password,
+  }) async {
+    const endpoint = '/api/v1/auth/login';
+    final requestBody = {
+      'email': email,
+      'password': password,
+    };
+
+    try {
+      // First check if server is available
+      if (!await checkServerConnection()) {
+        throw Exception('Cannot connect to server. Please check if the server is running.');
+      }
+
+      _logApiCall(
+        endpoint,
+        method: 'POST',
+        requestBody: requestBody,
+      );
+
+      final uri = Uri.parse('$baseUrl$endpoint');
+      developer.log('Making login request to: $uri', name: 'ApiService');
+      
+      final response = await _client.post(
+        uri,
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: jsonEncode(requestBody),
+      );
+
+      developer.log(
+        'Login response received: Status=${response.statusCode}, Body=${response.body}',
+        name: 'ApiService'
+      );
+
+      // Handle different HTTP status codes
+      switch (response.statusCode) {
+        case 404:
+          throw Exception('API endpoint not found. Please check the server configuration.');
+        case 500:
+          throw Exception('Internal server error. Please try again later.');
+        case 502:
+        case 503:
+        case 504:
+          throw Exception('Server is currently unavailable. Please try again later.');
+      }
+
+      // Check if response is HTML instead of JSON
+      if (response.body.trim().startsWith('<!DOCTYPE html>')) {
+        developer.log(
+          'Received HTML response instead of JSON. Full response: ${response.body}',
+          name: 'ApiService'
+        );
+        throw Exception(
+          'Invalid server response. Please check if you are connecting to the correct server.'
+        );
+      }
+
+      Map<String, dynamic> data;
+      try {
+        data = jsonDecode(response.body) as Map<String, dynamic>;
+      } catch (e) {
+        throw Exception(
+          'Invalid JSON response from server. Raw response: ${response.body.substring(0, min(100, response.body.length))}...'
+        );
+      }
+      
+      _logApiCall(
+        endpoint,
+        method: 'POST',
+        requestBody: requestBody,
+        responseData: data,
+        statusCode: response.statusCode,
+      );
+      
+      if (response.statusCode == 200) {
+        return data;
+      } else {
+        final errorMessage = data['message'] ?? 'Login failed (Status: ${response.statusCode})';
+        _logApiCall(
+          endpoint,
+          method: 'POST',
+          requestBody: requestBody,
+          responseData: data,
+          statusCode: response.statusCode,
+          error: errorMessage,
+        );
+        throw Exception(errorMessage);
+      }
+    } catch (e, stackTrace) {
+      final errorMessage = 'Failed to login: $e';
+      _logApiCall(
+        endpoint,
+        method: 'POST',
+        requestBody: requestBody,
+        error: errorMessage,
+      );
+      
+      developer.log(
+        'Login Error',
+        name: 'ApiService',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      
+      throw Exception(errorMessage);
+    }
+  }
 }
